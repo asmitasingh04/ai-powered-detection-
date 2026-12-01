@@ -1,0 +1,382 @@
+/* Global Structural Base Resets */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body { 
+  font-family: 'Inter', sans-serif; 
+  background: #f4f7fc; 
+  color: #0b1a33; 
+  transition: background 0.3s, color 0.3s; 
+  line-height: 1.5; 
+}
+
+/* Modifier Target for Application Dark Theme Configuration */
+body.dark { 
+  background: #0b1424; 
+  color: #e2e8f0; 
+}
+
+/* Global Application Header Navigation Component */
+.navbar { 
+  background: white; 
+  padding: 0.8rem 2rem; 
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04); 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  flex-wrap: wrap; 
+  gap: 0.8rem; 
+  transition: background 0.3s; 
+}
+
+body.dark .navbar { 
+  background: #14203a; 
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3); 
+}
+
+.nav-brand { 
+  font-weight: 700; 
+  font-size: 1.3rem; 
+  letter-spacing: -0.3px; 
+}
+
+.nav-brand i { 
+  color: #2563eb; 
+  margin-right: 0.4rem; 
+}
+
+.nav-actions { 
+  display: flex; 
+  gap: 0.8rem; 
+  align-items: center; 
+}
+
+.theme-toggle { 
+  background: transparent; 
+  border: 1px solid #cbd5e1; 
+  padding: 0.3rem 1rem; 
+  border-radius: 30px; 
+  cursor: pointer; 
+  font-size: 0.9rem; 
+  transition: 0.2s; 
+}
+
+body.dark .theme-toggle { 
+  border-color: #334155; 
+  color: #e2e8f0; 
+}
+
+.container { 
+  max-width: 1300px; 
+  margin: 1.5rem auto; 
+  padding: 0 1.5rem; 
+}
+
+/* Structural Dashboard Cards styling */
+.card { 
+  background: white; 
+  border-radius: 24px; 
+  padding: 1.8rem 1.8rem; 
+  box-shadow: 0 6px 18px rgba(0,0,0,0.03); 
+  transition: background 0.3s, box-shadow 0.3s; 
+  margin-bottom: 1.8rem; 
+}
+
+body.dark .card { 
+  background: #1a2744; 
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4); 
+}
+
+.card-title { 
+  font-weight: 600; 
+  font-size: 1.2rem; 
+  margin-bottom: 1.2rem; 
+  display: flex; 
+  align-items: center; 
+  gap: 0.6rem; 
+}
+
+.card-title i { 
+  color: #2563eb; 
+}
+
+.grid-2 { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 1.8rem; 
+}
+
+@media (max-width: 820px) { 
+  .grid-2 { grid-template-columns: 1fr; } 
+}
+
+/* Graphical Upload Zones Styling */
+.upload-zone { 
+  border: 2px dashed #cbd5e1; 
+  border-radius: 20px; 
+  padding: 2rem 1rem; 
+  text-align: center; 
+  cursor: pointer; 
+  transition: 0.2s; 
+}
+
+body.dark .upload-zone { 
+  border-color: #334155; 
+}
+
+.upload-zone:hover { 
+  background: #f8fafc; 
+  border-color: #2563eb; 
+}
+
+body.dark .upload-zone:hover { 
+  background: #1f2d4a; 
+}
+
+.upload-zone i { 
+  font-size: 2.2rem; 
+  color: #94a3b8; 
+  margin-bottom: 0.4rem; 
+}
+
+#fileInput { 
+  display: none; 
+}
+
+.preview-container { 
+  margin-top: 1rem; 
+  border-radius: 16px; 
+  overflow: hidden; 
+  background: #eef2f6; 
+  min-height: 120px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  position: relative; 
+}
+
+body.dark .preview-container { 
+  background: #0f172a; 
+}
+
+#uploadedImage { 
+  width: 100%; 
+  max-height: 240px; 
+  object-fit: contain; 
+  display: none; 
+}
+
+/* User Input Field Layout components */
+.url-input-group { 
+  display: flex; 
+  gap: 0.6rem; 
+  flex-wrap: wrap; 
+  margin-top: 0.2rem; 
+}
+
+.url-input-group input { 
+  flex: 1; 
+  padding: 0.7rem 1rem; 
+  border-radius: 40px; 
+  border: 1px solid #d1d9e6; 
+  font-size: 0.95rem; 
+  min-width: 180px; 
+  background: white; 
+}
+
+body.dark .url-input-group input { 
+  background: #0f172a; 
+  border-color: #334155; 
+  color: #e2e8f0; 
+}
+
+/* Structural Interaction Buttons Configs */
+.btn { 
+  padding: 0.6rem 1.6rem; 
+  border-radius: 40px; 
+  border: none; 
+  font-weight: 600; 
+  font-size: 0.9rem; 
+  cursor: pointer; 
+  transition: 0.2s; 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.4rem; 
+  background: #eef2f6; 
+  color: #1e293b; 
+}
+
+.btn-primary { 
+  background: #2563eb; 
+  color: white; 
+}
+
+.btn-primary:hover { 
+  background: #1d4ed8; 
+  transform: scale(0.97); 
+}
+
+.btn-danger { 
+  background: #dc2626; 
+  color: white; 
+}
+
+.btn-danger:hover { 
+  background: #b91c1c; 
+}
+
+.btn-outline { 
+  background: transparent; 
+  border: 1px solid #cbd5e1; 
+}
+
+.btn-group { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 0.6rem; 
+  margin-top: 0.8rem; 
+}
+
+/* Multi-State Evaluation Classification Badges */
+.status-badge { 
+  display: inline-block; 
+  padding: 0.3rem 1.4rem; 
+  border-radius: 40px; 
+  font-weight: 700; 
+  font-size: 1rem; 
+}
+
+.genuine { background: #dcfce7; color: #166534; }
+.suspicious { background: #fef9c3; color: #854d0e; }
+.high-risk { background: #fee2e2; color: #991b1b; }
+
+body.dark .genuine { background: #14532d; color: #bbf7d0; }
+body.dark .suspicious { background: #713f12; color: #fde68a; }
+body.dark .high-risk { background: #7f1d1d; color: #fecaca; }
+
+/* Threat Meter Bars */
+.risk-meter { 
+  background: #e9edf2; 
+  border-radius: 40px; 
+  height: 10px; 
+  width: 100%; 
+  margin: 0.8rem 0; 
+  overflow: hidden; 
+}
+
+body.dark .risk-meter { 
+  background: #2d3a5a; 
+}
+
+.risk-fill { 
+  height: 100%; 
+  width: 0%; 
+  background: #22c55e; 
+  border-radius: 40px; 
+  transition: width 0.6s ease; 
+}
+
+/* Feature Results Multi-Column Display Grid */
+.indicator-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 0.6rem 1.2rem; 
+  margin: 0.6rem 0; 
+}
+
+@media (max-width: 500px) { 
+  .indicator-grid { grid-template-columns: 1fr; } 
+}
+
+.indicator-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  font-size: 0.9rem; 
+}
+
+.indicator-item i { 
+  width: 1.2rem; 
+}
+
+.text-success { color: #16a34a; }
+.text-warning { color: #ca8a04; }
+.text-danger { color: #dc2626; }
+
+/* Recommended Action Blocks */
+.rec-box { 
+  background: #f1f5f9; 
+  border-radius: 16px; 
+  padding: 1rem 1.2rem; 
+  margin-top: 0.8rem; 
+}
+
+body.dark .rec-box { 
+  background: #0f172a; 
+}
+
+.rec-box ul { 
+  list-style: none; 
+}
+
+.rec-box li { 
+  padding: 0.2rem 0; 
+  font-size: 0.9rem; 
+}
+
+/* Base Utility Classes */
+.flex { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.mt-1 { margin-top: 0.6rem; }
+.text-muted { opacity: 0.7; font-size: 0.9rem; }
+
+.footer { 
+  text-align: center; 
+  margin-top: 2rem; 
+  opacity: 0.5; 
+  font-size: 0.8rem; 
+  border-top: 1px solid #dce3ec; 
+  padding-top: 1.2rem; 
+}
+
+body.dark .footer { 
+  border-top-color: #1f2d4a; 
+}
+
+/* Interactive Sandbox Test Link Tags */
+.demo-urls { 
+  background: #f8fafc; 
+  border-radius: 12px; 
+  padding: 0.6rem 1rem; 
+  margin-top: 0.4rem; 
+  font-size: 0.85rem; 
+}
+
+body.dark .demo-urls { 
+  background: #0f172a; 
+}
+
+.demo-urls span { 
+  background: #e2e8f0; 
+  padding: 0.1rem 0.6rem; 
+  border-radius: 30px; 
+  margin: 0 0.2rem; 
+  cursor: pointer; 
+  display: inline-block; 
+  transition: 0.2s; 
+}
+
+.demo-urls span:hover { 
+  background: #cbd5e1; 
+}
+
+body.dark .demo-urls span { 
+  background: #2d3a5a; 
+  color: #e2e8f0; 
+}
+
+body.dark .demo-urls span:hover { 
+  background: #3b4b72; 
+}

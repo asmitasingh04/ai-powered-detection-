@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Powered Fake Login Page Detector</title>
+  
+  <!-- Font Awesome Icons Icons -->
+  <link rel="stylesheet" href="https://cloudflare.com">
+  
+  <!-- Google Font (Inter) -->
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <!-- Decoupled Component Stylesheet Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand"><i class="fas fa-shield-halved"></i>PhishDetect<span style="font-weight:400; font-size:0.8rem; margin-left:0.3rem;">AI</span></div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i> Dark Mode</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero / Description Headers -->
+    <div style="margin-bottom:1.2rem;">
+      <h2 style="font-weight:600; font-size:1.6rem;">AI-Powered Fake Login Page Detector</h2>
+      <p style="opacity:0.7; max-width:650px;">Upload a screenshot or enter a URL to analyze visual & structural indicators for potential phishing.</p>
+    </div>
+
+    <!-- Interface Grid Container -->
+    <div class="grid-2">
+      <!-- Left Card: Screenshot Upload Workspace -->
+      <div class="card">
+        <div class="card-title"><i class="fas fa-cloud-upload-alt"></i> Screenshot Analysis</div>
+        <div class="upload-zone" id="uploadZone">
+          <i class="fas fa-image"></i>
+          <p>Drop or click to upload login page</p>
+          <input type="file" id="fileInput" accept="image/*">
+        </div>
+        <div class="preview-container" id="previewContainer">
+          <img id="uploadedImage" src="" alt="preview">
+          <p id="placeholderText" class="text-muted">No screenshot selected</p>
+        </div>
+        <div id="uploadStatus" style="font-size:0.85rem; margin-top:0.4rem; color:#2563eb;"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="analyzeScreenshotBtn"><i class="fas fa-robot"></i> Analyze Screenshot</button>
+          <button class="btn btn-outline" id="clearBtn"><i class="fas fa-undo-alt"></i> Clear</button>
+        </div>
+      </div>
+
+      <!-- Right Card: URL Inspection & Mitigation Feedback Panel -->
+      <div class="card">
+        <div class="card-title"><i class="fas fa-link"></i> URL Analysis</div>
+        <div class="url-input-group">
+          <input type="text" id="urlInput" placeholder="https://example.com" value="https://secure-verify.com">
+          <button class="btn btn-primary" id="analyzeUrlBtn"><i class="fas fa-bolt"></i> Scan URL</button>
+        </div>
+        
+        <div class="demo-urls">
+          <strong>Demo Cases:</strong>
+          <span class="js-demo-hook" data-url="https://secure-verify.com">Phishing Mock</span>
+          <span class="js-demo-hook" data-url="https://google.com">Genuine Mock</span>
+        </div>
+
+        <!-- Dynamic Results Panel (Controlled via JS) -->
+        <div style="margin-top: 1.5rem; border-top: 1px solid #cbd5e1; padding-top: 1rem;" id="resultsContainer">
+          <div class="card-title"><i class="fas fa-square-poll-horizontal"></i> Threat Assessment</div>
+          
+          <div class="flex" style="justify-content: space-between;">
+            <div>Threat Classification:</div>
+            <div id="threatBadge" class="status-badge high-risk">HIGH RISK</div>
+          </div>
+
+          <div class="risk-meter">
+            <div id="riskMeterFill" class="risk-fill" style="width: 85%; background: #dc2626;"></div>
+          </div>
+          <div class="flex" style="justify-content: space-between; font-size: 0.85rem; margin-top: -0.4rem;">
+            <span>Phishing Probability:</span>
+            <strong id="probabilityText">85% Confidence</strong>
+          </div>
+
+          <h4 class="mt-1" style="font-size: 0.95rem; font-weight: 600;">Detected Indicators:</h4>
+          <div class="indicator-grid" id="indicatorGrid">
+            <div class="indicator-item"><i class="fas fa-circle-exclamation text-danger"></i> Lookalike Brand Signature</div>
+            <div class="indicator-item"><i class="fas fa-circle-exclamation text-danger"></i> High URL Entropy Keywords</div>
+            <div class="indicator-item"><i class="fas fa-circle-xmark text-danger"></i> Suspicious External Form Target</div>
+            <div class="indicator-item"><i class="fas fa-circle-check text-success"></i> Valid SSL Certificate</div>
+          </div>
+
+          <div class="rec-box">
+            <strong style="font-size: 0.9rem;"><i class="fas fa-hand-holding-hand"></i> AI Mitigation Recommendations:</strong>
+            <ul id="recommendationsList" style="margin-top: 0.4rem;">
+              <li>• Do not supply fields with real credentials or payment data.</li>
+              <li>• Verify destination details against primary domain records.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      PhishDetect AI Engine Prototype &copy; 2026 — Research Application Module.
+    </footer>
+  </div>
+
+  <!-- Decoupled Client Script Hook -->
+  <script src="app.js"></script>
+</body>
+</html>
